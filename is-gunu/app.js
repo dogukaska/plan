@@ -8,7 +8,7 @@ const add = $("add-holiday");
 const status = $("status");
 const dateFormat = new Intl.DateTimeFormat("tr-TR", { dateStyle: "full", timeZone: "UTC" });
 const format = value => dateFormat.format(new Date(value + "T00:00:00Z"));
-start.value = today();
+if (!start.value) start.value = today();
 
 function renderHolidays() {
   const items = [...holidays].sort().map(value => {
