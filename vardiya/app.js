@@ -12,8 +12,17 @@ const pageSize = 7;
 const weekday = new Intl.DateTimeFormat("tr-TR", { weekday: "short", timeZone: "UTC" });
 let plan = [];
 let pageStart = 0;
-$("start").value = today();
-for (const id of ids) if (saved.fields?.[id]) $(id).value = saved.fields[id];
+let hasEarlyInput = false;
+for (const id of ids) {
+  const field = $(id);
+  if (field.value !== field.defaultValue) {
+    hasEarlyInput = true;
+  } else if (saved.fields?.[id]) {
+    field.value = saved.fields[id];
+  }
+}
+const startInput = $("start");
+if (!startInput.value) startInput.value = today();
 save(storageKey, { ...saved, scheduleId });
 
 function type(value) {
@@ -118,4 +127,5 @@ $("export").addEventListener("click", () => {
   download(new Blob([calendar.toString() + "\r\n"], { type: "text/calendar;charset=utf-8" }), "vardiyalar.ics");
   status.textContent = "Takvim dosyası hazır.";
 });
-schedule();
+if (hasEarlyInput) updateSchedule();
+else schedule();
