@@ -1,11 +1,8 @@
 # Planlama Araçları
 
-[Dijital Çakı](https://dogukaska.github.io/) araçları tarayıcıda çalışır.
+- Başlangıç tarihini, vardiya döngüsünü ve saatleri gir. Günleri önizleyip takvimine aktarabileceğin bir `.ics` dosyası indir. Vardiya saatleri Türkiye saatine göredir. [Vardiyayı Takvime Aktar](https://dogukaska.github.io/plan/vardiya/)
+- Başlangıç tarihini, iş günü sayısını ve yönü seç. Hesaplama hafta sonlarını ve seçtiğin tatilleri atlar. [İş Günü Hesabı](https://dogukaska.github.io/plan/is-gunu/)
 
-[Vardiyayı Takvime Aktar](https://dogukaska.github.io/plan/vardiya/)
+Hesaplama ve takvim dosyası tarayıcıda hazırlanır. Aktarmadan önce tarihleri ve saatleri önizlemede kontrol et.
 
-Takvim dosyası üretiminde MPL 2.0 lisanslı [ical.js 2.2.1](https://github.com/kewisch/ical.js) kullanılır. Lisans metni `vardiya/vendor/LICENSE` dosyasındadır.
-
-Vardiyayı Takvime Aktar aracının geliştirilmesi, mobil arayüz incelemesi ve takvim çıktısı testleri OpenAI Codex desteğiyle yapıldı.
-
-İleri ve geri tarih hesaplayan, seçilen tatilleri atlayan İş Günü Hesabı OpenAI Codex desteğiyle eklendi.
+Takvim çıktısı için [ical.js](https://github.com/kewisch/ical.js) (MPL 2.0) kullanılır. [Lisans metni](vardiya/vendor/LICENSE)
